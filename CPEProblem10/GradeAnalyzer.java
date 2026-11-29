@@ -1,90 +1,90 @@
-package CPEProblem10; // Set this class package.
+package CPEProblem10; // Places this class in the CPEProblem10 package.
 
-import javax.swing.JOptionPane; // Import a library feature.
+import javax.swing.JOptionPane; // Provides popup dialogs for entering scores and showing results.
 
-public class GradeAnalyzer { // Declare the program class.
+public class GradeAnalyzer { // Defines the program that counts exam scores by letter grade.
 
-    public static void main(String[] args) { // Program starts here.
+    public static void main(String[] args) { // Java begins running the program in this method.
 
-        int totalGrades = 0; // Store a value for the calculation.
-        int gradeA = 0; // Store a value for the calculation.
-        int gradeB = 0; // Store a value for the calculation.
-        int gradeC = 0; // Store a value for the calculation.
-        int gradeD = 0; // Store a value for the calculation.
-        int gradeF = 0; // Store a value for the calculation.
+        int totalGrades = 0; // Counts valid scores; the negative sentinel is never included.
+        int gradeA = 0; // Counts scores from 90 through 100.
+        int gradeB = 0; // Counts scores from 80 through 89.
+        int gradeC = 0; // Counts scores from 70 through 79.
+        int gradeD = 0; // Counts scores from 60 through 69.
+        int gradeF = 0; // Counts scores from 0 through 59.
 
-        String input = JOptionPane.showInputDialog( // Ask the user for input.
-            "Enter exam score (0-100):\nEnter a negative number to stop." // Continue this expression.
-        ); // Perform this program step.
+        String input = JOptionPane.showInputDialog( // Prompts for the first score or a negative stop value.
+            "Enter exam score (0-100):\nEnter a negative number to stop." // Tells the user the valid range and sentinel rule.
+        ); // Finishes opening the input dialog.
 
-        if (input == null) { // Start this code block.
-            return; // Return or end this method.
-        } // Close this code block.
+        if (input == null) { // Checks whether the user cancelled the dialog.
+            return; // Stops the program because there is no score to process.
+        } // Ends the cancellation check.
 
-        int score = Integer.parseInt(input); // Convert text to an integer.
+        int score = Integer.parseInt(input); // Converts the entered score text into an integer.
 
-        while (score >= 0) { // Start this code block.
+        while (score >= 0) { // Processes scores until a negative sentinel is entered.
 
-            if (score > 100) { // Start this code block.
+            if (score > 100) { // Rejects values above the allowed maximum.
 
-                JOptionPane.showMessageDialog( // Show information to the user.
-                    null, // Continue the method arguments.
-                    "Invalid score! Enter a score between 0 and 100." // Continue this expression.
-                ); // Perform this program step.
+                JOptionPane.showMessageDialog( // Tells the user that this score is invalid.
+                    null, // Centers the message dialog on the screen.
+                    "Invalid score! Enter a score between 0 and 100." // Explains the permitted score range.
+                ); // Finishes showing the invalid-score message.
 
-            } else { // Start this code block.
+            } else { // Handles scores from 0 through 100.
 
-                totalGrades++; // Increase the counter by one.
+                totalGrades++; // Adds this valid score to the total count.
 
-                if (score >= 90) { // Start this code block.
-                    gradeA++; // Increase the counter by one.
+                if (score >= 90) { // Assigns scores 90–100 to grade A.
+                    gradeA++; // Adds one to the A count.
 
-                } else if (score >= 80) { // Start this code block.
-                    gradeB++; // Increase the counter by one.
+                } else if (score >= 80) { // Since A was ruled out, assigns 80–89 to grade B.
+                    gradeB++; // Adds one to the B count.
 
-                } else if (score >= 70) { // Start this code block.
-                    gradeC++; // Increase the counter by one.
+                } else if (score >= 70) { // Assigns the remaining scores 70–79 to grade C.
+                    gradeC++; // Adds one to the C count.
 
-                } else if (score >= 60) { // Start this code block.
-                    gradeD++; // Increase the counter by one.
+                } else if (score >= 60) { // Assigns the remaining scores 60–69 to grade D.
+                    gradeD++; // Adds one to the D count.
 
-                } else { // Start this code block.
-                    gradeF++; // Increase the counter by one.
-                } // Close this code block.
-            } // Close this code block.
+                } else { // The remaining valid scores are between 0 and 59.
+                    gradeF++; // Adds one to the F count.
+                } // Ends the letter-grade selection.
+            } // Ends processing this valid or invalid score.
 
-            input = JOptionPane.showInputDialog( // Ask the user for input.
-                "Enter another exam score (0-100):\nEnter a negative number to stop." // Continue this expression.
-            ); // Perform this program step.
+            input = JOptionPane.showInputDialog( // Prompts for another score or the negative sentinel.
+                "Enter another exam score (0-100):\nEnter a negative number to stop." // Reminds the user how to finish the list.
+            ); // Finishes opening the next input dialog.
 
-            if (input == null) { // Start this code block.
-                break; // Exit this loop or selection.
-            } // Close this code block.
+            if (input == null) { // Checks whether the user cancelled instead of entering another score.
+                break; // Stops collecting scores and proceeds to the summary.
+            } // Ends the cancellation check.
 
-            score = Integer.parseInt(input); // Convert text to an integer.
-        } // Close this code block.
+            score = Integer.parseInt(input); // Converts the next entered score into an integer.
+        } // Ends the loop when a negative sentinel is entered or the user cancels.
 
-        String result = "EXAM GRADE SUMMARY\n"; // Store text for input or output.
+        String result = "EXAM GRADE SUMMARY\n"; // Starts the text that will contain the final report.
 
-        result += "========================\n"; // Add this value to the running total.
+        result += "========================\n"; // Adds a divider under the report heading.
 
-        result += "Total number of grades = " + totalGrades + "\n\n"; // Add this value to the running total.
+        result += "Total number of grades = " + totalGrades + "\n\n"; // Adds the count of all valid scores.
 
-        result += "Number of A's = " + gradeA + "\n"; // Add this value to the running total.
-        result += "Number of B's = " + gradeB + "\n"; // Add this value to the running total.
-        result += "Number of C's = " + gradeC + "\n"; // Add this value to the running total.
-        result += "Number of D's = " + gradeD + "\n"; // Add this value to the running total.
-        result += "Number of F's = " + gradeF + "\n"; // Add this value to the running total.
+        result += "Number of A's = " + gradeA + "\n"; // Adds the number of scores graded A.
+        result += "Number of B's = " + gradeB + "\n"; // Adds the number of scores graded B.
+        result += "Number of C's = " + gradeC + "\n"; // Adds the number of scores graded C.
+        result += "Number of D's = " + gradeD + "\n"; // Adds the number of scores graded D.
+        result += "Number of F's = " + gradeF + "\n"; // Adds the number of scores graded F.
 
-        result += "========================"; // Add this value to the running total.
+        result += "========================"; // Adds a closing divider to the report.
 
-        JOptionPane.showMessageDialog( // Show information to the user.
-            null, // Continue the method arguments.
-            result, // Continue the method arguments.
-            "Grade Analyzer", // Continue the method arguments.
-            JOptionPane.INFORMATION_MESSAGE // Use a Swing dialog option.
-        ); // Perform this program step.
+        JOptionPane.showMessageDialog( // Displays the completed grade summary.
+            null, // Centers the result dialog on the screen.
+            result, // Supplies the report text to display.
+            "Grade Analyzer", // Sets the title shown on the dialog window.
+            JOptionPane.INFORMATION_MESSAGE // Displays the dialog with an information icon.
+        ); // Finishes showing the summary dialog.
 
-    } // Close this code block.
+    } // Ends the main method.
 
-} // Close this code block.
+} // Ends the GradeAnalyzer class.
