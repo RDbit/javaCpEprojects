@@ -1,93 +1,52 @@
 
-// Identifies the package this class belongs to.
-package CPEProblem7;
+package CPEProblem7; // Set this class package.
 
-// Makes a library class available to this program.
-import javax.swing.JOptionPane;
+import javax.swing.JOptionPane; // Import a library feature.
 
-// Declares the program class.
-public class PrimeChecker {
-    // Defines the main method where program execution begins.
-    public static void main(String[] args) {
+public class PrimeChecker { // Declare the program class.
+    public static void main(String[] args) { // Program starts here.
 
-        // Opens a dialog to collect text from the user.
-        String input = JOptionPane.showInputDialog("Enter a number:");
-        // Converts text input into a whole number.
-        int number = Integer.parseInt(input);
+        String input = JOptionPane.showInputDialog("Enter a number:"); // Ask the user for input.
+        int number = Integer.parseInt(input); // Convert text to an integer.
 
-        // Starts a code block for a class, method, condition, loop, or selection.
-        if (number < 2) {
-            // Displays information or a result to the user.
-            JOptionPane.showMessageDialog(
-                // Continues the current expression or declaration.
-                null,
-                // Continues the current expression or declaration.
-                number + " is neither prime nor composite"
-            // Executes this operation in the current program step.
-            );
-        // Starts a code block for a class, method, condition, loop, or selection.
-        } else if (isPrime(number)) {
-            // Displays information or a result to the user.
-            JOptionPane.showMessageDialog(
-                // Continues the current expression or declaration.
-                null,
-                // Continues the current expression or declaration.
-                number + " is a prime number"
-            // Executes this operation in the current program step.
-            );
-        // Starts a code block for a class, method, condition, loop, or selection.
-        } else {
-            // Displays information or a result to the user.
-            JOptionPane.showMessageDialog(
-                // Continues the current expression or declaration.
-                null,
-                // Continues the current expression or declaration.
-                number + " is a composite number"
-            // Executes this operation in the current program step.
-            );
-        // Closes the current code block.
-        }
-    // Closes the current code block.
-    }
+        if (number < 2) { // Start this code block.
+            JOptionPane.showMessageDialog( // Show information to the user.
+                null, // Continue the method arguments.
+                number + " is neither prime nor composite" // Continue this expression.
+            ); // Perform this program step.
+        } else if (isPrime(number)) { // Start this code block.
+            JOptionPane.showMessageDialog( // Show information to the user.
+                null, // Continue the method arguments.
+                number + " is a prime number" // Continue this expression.
+            ); // Perform this program step.
+        } else { // Start this code block.
+            JOptionPane.showMessageDialog( // Show information to the user.
+                null, // Continue the method arguments.
+                number + " is a composite number" // Continue this expression.
+            ); // Perform this program step.
+        } // Close this code block.
+    } // Close this code block.
 
-    // Defines a reusable method that returns true or false.
-    public static boolean isPrime(int n) {
+    public static boolean isPrime(int n) { // Declare a reusable method.
 
-        // Starts a code block for a class, method, condition, loop, or selection.
-        if (n <= 1) {
-            // Returns a result to the code that called this method.
-            return false;
-        // Closes the current code block.
-        }
+        if (n <= 1) { // Start this code block.
+            return false; // Return or end this method.
+        } // Close this code block.
 
-        // Starts a code block for a class, method, condition, loop, or selection.
-        if (n <= 3) {
-            // Returns a result to the code that called this method.
-            return true;
-        // Closes the current code block.
-        }
+        if (n <= 3) { // Start this code block.
+            return true; // Return or end this method.
+        } // Close this code block.
 
-        // Starts a code block for a class, method, condition, loop, or selection.
-        if (n % 2 == 0 || n % 3 == 0) {
-            // Returns a result to the code that called this method.
-            return false;
-        // Closes the current code block.
-        }
+        if (n % 2 == 0 || n % 3 == 0) { // Start this code block.
+            return false; // Return or end this method.
+        } // Close this code block.
 
-        // Starts a code block for a class, method, condition, loop, or selection.
-        for (int i = 5; i <= n / i; i += 6) {
-            // Starts a code block for a class, method, condition, loop, or selection.
-            if (n % i == 0 || n % (i + 2) == 0) {
-                // Returns a result to the code that called this method.
-                return false;
-            // Closes the current code block.
-            }
-        // Closes the current code block.
-        }
+        for (int i = 5; i <= n / i; i += 6) { // Start this code block.
+            if (n % i == 0 || n % (i + 2) == 0) { // Start this code block.
+                return false; // Return or end this method.
+            } // Close this code block.
+        } // Close this code block.
 
-        // Returns a result to the code that called this method.
-        return true;
-    // Closes the current code block.
-    }
-// Closes the current code block.
-}
+        return true; // Return or end this method.
+    } // Close this code block.
+} // Close this code block.

@@ -1,36 +1,20 @@
-// Identifies the package this class belongs to.
-package CPEProblem1;
-// Makes a library class available to this program.
-import javax.swing.JOptionPane;
+package CPEProblem1; // Set this class package.
+import javax.swing.JOptionPane; // Import a library feature.
 
-// Declares the program class.
-public class createArithmeticSeq{
-    // Defines the main method where program execution begins.
-    public static void main(String[] args){
-        // Opens a dialog to collect text from the user.
-        String first1 = JOptionPane.showInputDialog("put the first: ");
-        // Converts text input into a whole number.
-        int first = Integer.parseInt(first1);
+public class createArithmeticSeq{ // Declare the program class.
+    public static void main(String[] args){ // Program starts here.
+        String first1 = JOptionPane.showInputDialog("put the first: "); // Ask the user for input.
+        int first = Integer.parseInt(first1); // Convert text to an integer.
 
-        // Opens a dialog to collect text from the user.
-        String diff1 = JOptionPane.showInputDialog("put the diff: ");
-        // Converts text input into a whole number.
-        int diff = Integer.parseInt(diff1);
+        String diff1 = JOptionPane.showInputDialog("put the diff: "); // Ask the user for input.
+        int diff = Integer.parseInt(diff1); // Convert text to an integer.
 
-        // Creates a text builder for assembling output.
-        StringBuilder ardzsgwapo = new StringBuilder("Sequence: ");
+        StringBuilder ardzsgwapo = new StringBuilder("Sequence: "); // Create text to build the result.
 
-        // Starts a code block for a class, method, condition, loop, or selection.
-        for (int ardzs = 1; ardzs <= 16; ardzs++){
-            // Executes this operation in the current program step.
-            ardzsgwapo.append(first).append(" ");
-            // Stores or updates a value used in the program.
-            first += diff;
-        // Closes the current code block.
-        }
-        // Displays information or a result to the user.
-        JOptionPane.showMessageDialog(null, ardzsgwapo.toString());
-    // Closes the current code block.
-    }
-// Closes the current code block.
-}
+        for (int ardzs = 1; ardzs <= 16; ardzs++){ // Start this code block.
+            ardzsgwapo.append(first).append(" "); // Perform this program step.
+            first += diff; // Add this value to the running total.
+        } // Close this code block.
+        JOptionPane.showMessageDialog(null, ardzsgwapo.toString()); // Show information to the user.
+    } // Close this code block.
+} // Close this code block.

@@ -1,109 +1,57 @@
-// Identifies the package this class belongs to.
-package CPEProblem2; // Declares the package name
+package CPEProblem2; // Set this class package.
 
-// Makes a library class available to this program.
-import javax.swing.JOptionPane; // Imports JOptionPane for popup input and output dialogs
-// Makes a library class available to this program.
-import java.util.Arrays; // Imports Arrays for sorting and displaying arrays
+import javax.swing.JOptionPane; // Import a library feature.
+import java.util.Arrays; // Import a library feature.
 
-// Declares the program class.
-public class limanuminput { // Declares the class
+public class limanuminput { // Declare the program class.
 
-    // Defines the main method where program execution begins.
-    public static void main(String[] args) { // Main method: program execution starts here
+    public static void main(String[] args) { // Program starts here.
 
-        // Creates an array for storing values used in the calculation.
-        int[] jayint = new int[5]; // Creates an integer array that can store 5 numbers
+        int[] jayint = new int[5]; // Create an array for stored values.
 
-        // Study note: this comment describes nearby program logic.
-        // Loop that asks the user to enter 5 numbers
-        // Starts a code block for a class, method, condition, loop, or selection.
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 5; i++) { // Start this code block.
 
-            // Study note: this comment describes nearby program logic.
-            // Displays an input dialog asking the user to enter a number
-            // Opens a dialog to collect text from the user.
-            String input = JOptionPane.showInputDialog(
-                // Continues the current expression or declaration.
-                null,
-                // Continues the current expression or declaration.
-                "Enter number " + (i + 1) + ":", // Displays the current input number
-                // Continues the current expression or declaration.
-                "Input", // Sets the dialog box title
-                // Continues the current expression or declaration.
-                JOptionPane.QUESTION_MESSAGE // Sets the dialog message type
-            // Executes this operation in the current program step.
-            );
+            String input = JOptionPane.showInputDialog( // Ask the user for input.
+                null, // Continue the method arguments.
+                "Enter number " + (i + 1) + ":", // Continue the method arguments.
+                "Input", // Continue the method arguments.
+                JOptionPane.QUESTION_MESSAGE // Use a Swing dialog option.
+            ); // Perform this program step.
 
-            // Converts text input into a whole number.
-            jayint[i] = Integer.parseInt(input); // Converts the String input into an integer and stores it in the array
-        // Closes the current code block.
-        }
+            jayint[i] = Integer.parseInt(input); // Convert text to an integer.
+        } // Close this code block.
 
-        // Sorts the array from smallest to largest.
-        Arrays.sort(jayint); // Sorts the array in ascending order (lowest to highest)
+        Arrays.sort(jayint); // Sort values in ascending order.
 
-        // Declares a variable that stores a value used by the program.
-        int lowest = jayint[0]; // Gets the lowest number from the first array position
-        // Declares a variable that stores a value used by the program.
-        int highest = jayint[4]; // Gets the highest number from the last array position
+        int lowest = jayint[0]; // Store a value for the calculation.
+        int highest = jayint[4]; // Store a value for the calculation.
 
-        // Creates a text builder for assembling output.
-        StringBuilder ascending = new StringBuilder(); // Creates an empty StringBuilder for ascending order
+        StringBuilder ascending = new StringBuilder(); // Create text to build the result.
 
-        // Study note: this comment describes nearby program logic.
-        // Loops through the array from first to last element
-        // Starts a code block for a class, method, condition, loop, or selection.
-        for (int num : jayint) {
-            // Continues the current expression or declaration.
-            ascending.append(num).append(" "); // Adds each number followed by a space
-        // Closes the current code block.
-        }
+        for (int num : jayint) { // Start this code block.
+            ascending.append(num).append(" "); // Perform this program step.
+        } // Close this code block.
 
-        // Creates a text builder for assembling output.
-        StringBuilder descending = new StringBuilder(); // Creates an empty StringBuilder for descending order
+        StringBuilder descending = new StringBuilder(); // Create text to build the result.
 
-        // Study note: this comment describes nearby program logic.
-        // Loops through the array from last element to first element
-        // Starts a code block for a class, method, condition, loop, or selection.
-        for (int i = jayint.length - 1; i >= 0; i--) {
-            // Continues the current expression or declaration.
-            descending.append(jayint[i]).append(" "); // Adds each number in reverse order
-        // Closes the current code block.
-        }
+        for (int i = jayint.length - 1; i >= 0; i--) { // Start this code block.
+            descending.append(jayint[i]).append(" "); // Perform this program step.
+        } // Close this code block.
 
-        // Study note: this comment describes nearby program logic.
-        // Combines all the results into one String
-        // Declares text used for input, choices, or output.
-        String result =
-            // Continues the current expression or declaration.
-            "Entered Numbers: " + Arrays.toString(jayint) + // Converts the array into readable text
-            // Continues the current expression or declaration.
-            "\n\nHighest Number: " + highest + // Displays the highest number
-            // Continues the current expression or declaration.
-            "\nLowest Number: " + lowest + // Displays the lowest number
-            // Continues the current expression or declaration.
-            "\n\nAscending Order: " + ascending + // Displays numbers from lowest to highest
-            // Continues the current expression or declaration.
-            "\nDescending Order: " + descending; // Displays numbers from highest to lowest
+        String result = // Store text for input or output.
+            "Entered Numbers: " + Arrays.toString(jayint) + // Continue this expression.
+            "\n\nHighest Number: " + highest + // Continue this expression.
+            "\nLowest Number: " + lowest + // Continue this expression.
+            "\n\nAscending Order: " + ascending + // Continue this expression.
+            "\nDescending Order: " + descending; // Perform this program step.
 
-        // Study note: this comment describes nearby program logic.
-        // Displays the final results in a message dialog
-        // Displays information or a result to the user.
-        JOptionPane.showMessageDialog(
-            // Continues the current expression or declaration.
-            null,
-            // Continues the current expression or declaration.
-            result, // The result to display
-            // Continues the current expression or declaration.
-            "Number Results", // Dialog box title
-            // Continues the current expression or declaration.
-            JOptionPane.INFORMATION_MESSAGE // Sets the dialog message type to information
-        // Executes this operation in the current program step.
-        );
+        JOptionPane.showMessageDialog( // Show information to the user.
+            null, // Continue the method arguments.
+            result, // Continue the method arguments.
+            "Number Results", // Continue the method arguments.
+            JOptionPane.INFORMATION_MESSAGE // Use a Swing dialog option.
+        ); // Perform this program step.
 
-    // Continues the current expression or declaration.
-    } // Ends the main method
+    } // Close this code block.
 
-// Continues the current expression or declaration.
-} // Ends the class
+} // Close this code block.

@@ -1,115 +1,64 @@
 
-// Identifies the package this class belongs to.
-package CPEProblem8;
+package CPEProblem8; // Set this class package.
 
-// Makes a library class available to this program.
-import javax.swing.*;
-// Makes a library class available to this program.
-import java.awt.GridLayout;
+import javax.swing.*; // Import a library feature.
+import java.awt.GridLayout; // Import a library feature.
 
-// Declares the program class.
-public class GCD {
-    // Defines the main method where program execution begins.
-    public static void main(String[] args) {
+public class GCD { // Declare the program class.
+    public static void main(String[] args) { // Program starts here.
 
-        // Stores or updates a value used in the program.
-        JTextField num1Field = new JTextField();
-        // Stores or updates a value used in the program.
-        JTextField num2Field = new JTextField();
+        JTextField num1Field = new JTextField(); // Create a text input field.
+        JTextField num2Field = new JTextField(); // Create a text input field.
 
-        // Stores or updates a value used in the program.
-        JPanel panel = new JPanel(new GridLayout(2, 2, 5, 5));
+        JPanel panel = new JPanel(new GridLayout(2, 2, 5, 5)); // Create a panel for the inputs.
 
-        // Executes this operation in the current program step.
-        panel.add(new JLabel("Enter first integer:"));
-        // Executes this operation in the current program step.
-        panel.add(num1Field);
+        panel.add(new JLabel("Enter first integer:")); // Add a control to the panel.
+        panel.add(num1Field); // Add a control to the panel.
 
-        // Executes this operation in the current program step.
-        panel.add(new JLabel("Enter second integer:"));
-        // Executes this operation in the current program step.
-        panel.add(num2Field);
+        panel.add(new JLabel("Enter second integer:")); // Add a control to the panel.
+        panel.add(num2Field); // Add a control to the panel.
 
-        // Shows the input panel and records confirm or cancel.
-        int result = JOptionPane.showConfirmDialog(
-            // Continues the current expression or declaration.
-            null,
-            // Continues the current expression or declaration.
-            panel,
-            // Continues the current expression or declaration.
-            "GCD Calculator",
-            // Continues the current expression or declaration.
-            JOptionPane.OK_CANCEL_OPTION
-        // Executes this operation in the current program step.
-        );
+        int result = JOptionPane.showConfirmDialog( // Show the input dialog.
+            null, // Continue the method arguments.
+            panel, // Continue the method arguments.
+            "GCD Calculator", // Continue the method arguments.
+            JOptionPane.OK_CANCEL_OPTION // Use a Swing dialog option.
+        ); // Perform this program step.
 
-        // Starts a code block for a class, method, condition, loop, or selection.
-        if (result == JOptionPane.OK_OPTION) {
-            // Starts a code block for a class, method, condition, loop, or selection.
-            try {
-                // Converts text input into a whole number.
-                int num1 = Integer.parseInt(num1Field.getText());
-                // Converts text input into a whole number.
-                int num2 = Integer.parseInt(num2Field.getText());
+        if (result == JOptionPane.OK_OPTION) { // Start this code block.
+            try { // Start this code block.
+                int num1 = Integer.parseInt(num1Field.getText()); // Convert text to an integer.
+                int num2 = Integer.parseInt(num2Field.getText()); // Convert text to an integer.
 
-                // Starts a code block for a class, method, condition, loop, or selection.
-                if (num1 == 0 && num2 == 0) {
-                    // Displays information or a result to the user.
-                    JOptionPane.showMessageDialog(
-                        // Continues the current expression or declaration.
-                        null,
-                        // Continues the current expression or declaration.
-                        "GCD is undefined for two zeros."
-                    // Executes this operation in the current program step.
-                    );
-                // Starts a code block for a class, method, condition, loop, or selection.
-                } else {
-                    // Declares a variable that stores a value used by the program.
-                    int gcd = findGCD(Math.abs(num1), Math.abs(num2));
+                if (num1 == 0 && num2 == 0) { // Start this code block.
+                    JOptionPane.showMessageDialog( // Show information to the user.
+                        null, // Continue the method arguments.
+                        "GCD is undefined for two zeros." // Continue this expression.
+                    ); // Perform this program step.
+                } else { // Start this code block.
+                    int gcd = findGCD(Math.abs(num1), Math.abs(num2)); // Store a value for the calculation.
 
-                    // Displays information or a result to the user.
-                    JOptionPane.showMessageDialog(
-                        // Continues the current expression or declaration.
-                        null,
-                        // Continues the current expression or declaration.
-                        "GCD of " + num1 + " and " + num2 + " is " + gcd
-                    // Executes this operation in the current program step.
-                    );
-                // Closes the current code block.
-                }
+                    JOptionPane.showMessageDialog( // Show information to the user.
+                        null, // Continue the method arguments.
+                        "GCD of " + num1 + " and " + num2 + " is " + gcd // Continue this expression.
+                    ); // Perform this program step.
+                } // Close this code block.
 
-            // Starts a code block for a class, method, condition, loop, or selection.
-            } catch (NumberFormatException e) {
-                // Displays information or a result to the user.
-                JOptionPane.showMessageDialog(
-                    // Continues the current expression or declaration.
-                    null,
-                    // Continues the current expression or declaration.
-                    "Please enter valid integers."
-                // Executes this operation in the current program step.
-                );
-            // Closes the current code block.
-            }
-        // Closes the current code block.
-        }
-    // Closes the current code block.
-    }
+            } catch (NumberFormatException e) { // Start this code block.
+                JOptionPane.showMessageDialog( // Show information to the user.
+                    null, // Continue the method arguments.
+                    "Please enter valid integers." // Continue this expression.
+                ); // Perform this program step.
+            } // Close this code block.
+        } // Close this code block.
+    } // Close this code block.
 
-    // Defines a reusable method that calculates and returns an integer.
-    public static int findGCD(int a, int b) {
-        // Starts a code block for a class, method, condition, loop, or selection.
-        while (b != 0) {
-            // Declares a variable that stores a value used by the program.
-            int temp = b;
-            // Stores or updates a value used in the program.
-            b = a % b;
-            // Stores or updates a value used in the program.
-            a = temp;
-        // Closes the current code block.
-        }
-        // Returns a result to the code that called this method.
-        return a;
-    // Closes the current code block.
-    }
-// Closes the current code block.
-}
+    public static int findGCD(int a, int b) { // Declare a reusable method.
+        while (b != 0) { // Start this code block.
+            int temp = b; // Store a value for the calculation.
+            b = a % b; // Set or update this value.
+            a = temp; // Set or update this value.
+        } // Close this code block.
+        return a; // Return or end this method.
+    } // Close this code block.
+} // Close this code block.

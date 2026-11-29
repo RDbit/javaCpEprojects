@@ -1,103 +1,59 @@
 
-// Identifies the package this class belongs to.
-package CPEProblem9;
+package CPEProblem9; // Set this class package.
 
-// Makes a library class available to this program.
-import javax.swing.JOptionPane;
+import javax.swing.JOptionPane; // Import a library feature.
 
-// Declares the program class.
-public class TemperatureAnalyzer {
+public class TemperatureAnalyzer { // Declare the program class.
 
-    // Defines the main method where program execution begins.
-    public static void main(String[] args) {
+    public static void main(String[] args) { // Program starts here.
 
-        // Starts a code block for a class, method, condition, loop, or selection.
-        int[] temperatures = {
-            // Continues the current expression or declaration.
-            55, 62, 68, 74, 59, 45, 41, 58, 60,
-            // Continues the current expression or declaration.
-            67, 65, 78, 82, 88, 91, 92, 90, 93,
-            // Continues the current expression or declaration.
-            87, 78, 79, 72, 68, 61, 59
-        // Closes the current code block.
-        };
+        int[] temperatures = { // Start this code block.
+            55, 62, 68, 74, 59, 45, 41, 58, 60, // Continue the method arguments.
+            67, 65, 78, 82, 88, 91, 92, 90, 93, // Continue the method arguments.
+            87, 78, 79, 72, 68, 61, 59 // Continue this expression.
+        }; // Perform this program step.
 
-        // Declares a variable that stores a value used by the program.
-        int hotDays = 0;
-        // Declares a variable that stores a value used by the program.
-        int pleasantDays = 0;
-        // Declares a variable that stores a value used by the program.
-        int coldDays = 0;
+        int hotDays = 0; // Store a value for the calculation.
+        int pleasantDays = 0; // Store a value for the calculation.
+        int coldDays = 0; // Store a value for the calculation.
 
-        // Declares text used for input, choices, or output.
-        String result = "DAILY TEMPERATURE REPORT\n";
-        // Stores or updates a value used in the program.
-        result += "============================\n";
+        String result = "DAILY TEMPERATURE REPORT\n"; // Store text for input or output.
+        result += "============================\n"; // Add this value to the running total.
 
-        // Starts a code block for a class, method, condition, loop, or selection.
-        for (int i = 0; i < temperatures.length; i++) {
+        for (int i = 0; i < temperatures.length; i++) { // Start this code block.
 
-            // Declares a variable that stores a value used by the program.
-            int temperature = temperatures[i];
+            int temperature = temperatures[i]; // Store a value for the calculation.
 
-            // Continues the current expression or declaration.
-            result += "Day " + (i + 1) + ": "
-                    // Executes this operation in the current program step.
-                    + temperature + " - ";
+            result += "Day " + (i + 1) + ": " // Add this value to the running total.
+                    + temperature + " - "; // Perform this program step.
 
-            // Starts a code block for a class, method, condition, loop, or selection.
-            if (temperature >= 85) {
-                // Stores or updates a value used in the program.
-                result += "Hot\n";
-                // Increases a counter or total by one.
-                hotDays++;
+            if (temperature >= 85) { // Start this code block.
+                result += "Hot\n"; // Add this value to the running total.
+                hotDays++; // Increase the counter by one.
 
-            // Starts a code block for a class, method, condition, loop, or selection.
-            } else if (temperature >= 60) {
-                // Stores or updates a value used in the program.
-                result += "Pleasant\n";
-                // Increases a counter or total by one.
-                pleasantDays++;
+            } else if (temperature >= 60) { // Start this code block.
+                result += "Pleasant\n"; // Add this value to the running total.
+                pleasantDays++; // Increase the counter by one.
 
-            // Starts a code block for a class, method, condition, loop, or selection.
-            } else {
-                // Stores or updates a value used in the program.
-                result += "Cold\n";
-                // Increases a counter or total by one.
-                coldDays++;
-            // Closes the current code block.
-            }
-        // Closes the current code block.
-        }
+            } else { // Start this code block.
+                result += "Cold\n"; // Add this value to the running total.
+                coldDays++; // Increase the counter by one.
+            } // Close this code block.
+        } // Close this code block.
 
-        // Stores or updates a value used in the program.
-        result += "\nTEMPERATURE SUMMARY\n";
-        // Stores or updates a value used in the program.
-        result += "============================\n";
-        // Stores or updates a value used in the program.
-        result += "Hot days: " + hotDays + "\n";
-        // Stores or updates a value used in the program.
-        result += "Pleasant days: " + pleasantDays + "\n";
-        // Stores or updates a value used in the program.
-        result += "Cold days: " + coldDays + "\n";
-        // Stores or updates a value used in the program.
-        result += "----------------------------\n";
-        // Stores or updates a value used in the program.
-        result += "Total days: " + temperatures.length;
+        result += "\nTEMPERATURE SUMMARY\n"; // Add this value to the running total.
+        result += "============================\n"; // Add this value to the running total.
+        result += "Hot days: " + hotDays + "\n"; // Add this value to the running total.
+        result += "Pleasant days: " + pleasantDays + "\n"; // Add this value to the running total.
+        result += "Cold days: " + coldDays + "\n"; // Add this value to the running total.
+        result += "----------------------------\n"; // Add this value to the running total.
+        result += "Total days: " + temperatures.length; // Add this value to the running total.
 
-        // Displays information or a result to the user.
-        JOptionPane.showMessageDialog(
-            // Continues the current expression or declaration.
-            null,
-            // Continues the current expression or declaration.
-            result,
-            // Continues the current expression or declaration.
-            "Temperature Analyzer",
-            // Continues the current expression or declaration.
-            JOptionPane.INFORMATION_MESSAGE
-        // Executes this operation in the current program step.
-        );
-    // Closes the current code block.
-    }
-// Closes the current code block.
-}
+        JOptionPane.showMessageDialog( // Show information to the user.
+            null, // Continue the method arguments.
+            result, // Continue the method arguments.
+            "Temperature Analyzer", // Continue the method arguments.
+            JOptionPane.INFORMATION_MESSAGE // Use a Swing dialog option.
+        ); // Perform this program step.
+    } // Close this code block.
+} // Close this code block.

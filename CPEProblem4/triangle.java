@@ -1,98 +1,56 @@
 
-// Identifies the package this class belongs to.
-package CPEProblem4;
+package CPEProblem4; // Set this class package.
 
-// Makes a library class available to this program.
-import javax.swing.*;
-// Makes a library class available to this program.
-import java.awt.GridLayout;
+import javax.swing.*; // Import a library feature.
+import java.awt.GridLayout; // Import a library feature.
 
-// Declares the program class.
-public class triangle {
-    // Defines the main method where program execution begins.
-    public static void main(String[] args) {
+public class triangle { // Declare the program class.
+    public static void main(String[] args) { // Program starts here.
 
-        // Stores or updates a value used in the program.
-        JTextField side1Field = new JTextField();
-        // Stores or updates a value used in the program.
-        JTextField side2Field = new JTextField();
-        // Stores or updates a value used in the program.
-        JTextField side3Field = new JTextField();
+        JTextField side1Field = new JTextField(); // Create a text input field.
+        JTextField side2Field = new JTextField(); // Create a text input field.
+        JTextField side3Field = new JTextField(); // Create a text input field.
 
-        // Stores or updates a value used in the program.
-        JPanel panel = new JPanel(new GridLayout(3, 2, 5, 5));
+        JPanel panel = new JPanel(new GridLayout(3, 2, 5, 5)); // Create a panel for the inputs.
 
-        // Executes this operation in the current program step.
-        panel.add(new JLabel("Enter the first side:"));
-        // Executes this operation in the current program step.
-        panel.add(side1Field);
+        panel.add(new JLabel("Enter the first side:")); // Add a control to the panel.
+        panel.add(side1Field); // Add a control to the panel.
 
-        // Executes this operation in the current program step.
-        panel.add(new JLabel("Enter the second side:"));
-        // Executes this operation in the current program step.
-        panel.add(side2Field);
+        panel.add(new JLabel("Enter the second side:")); // Add a control to the panel.
+        panel.add(side2Field); // Add a control to the panel.
 
-        // Executes this operation in the current program step.
-        panel.add(new JLabel("Enter the third side:"));
-        // Executes this operation in the current program step.
-        panel.add(side3Field);
+        panel.add(new JLabel("Enter the third side:")); // Add a control to the panel.
+        panel.add(side3Field); // Add a control to the panel.
 
-        // Shows the input panel and records confirm or cancel.
-        int result = JOptionPane.showConfirmDialog(
-            // Continues the current expression or declaration.
-            null,
-            // Continues the current expression or declaration.
-            panel,
-            // Continues the current expression or declaration.
-            "Triangle Side Input",
-            // Continues the current expression or declaration.
-            JOptionPane.OK_CANCEL_OPTION
-        // Executes this operation in the current program step.
-        );
+        int result = JOptionPane.showConfirmDialog( // Show the input dialog.
+            null, // Continue the method arguments.
+            panel, // Continue the method arguments.
+            "Triangle Side Input", // Continue the method arguments.
+            JOptionPane.OK_CANCEL_OPTION // Use a Swing dialog option.
+        ); // Perform this program step.
 
-        // Starts a code block for a class, method, condition, loop, or selection.
-        if (result == JOptionPane.OK_OPTION) {
+        if (result == JOptionPane.OK_OPTION) { // Start this code block.
 
-            // Converts text input into a decimal number.
-            double side1 = Double.parseDouble(side1Field.getText());
-            // Converts text input into a decimal number.
-            double side2 = Double.parseDouble(side2Field.getText());
-            // Converts text input into a decimal number.
-            double side3 = Double.parseDouble(side3Field.getText());
+            double side1 = Double.parseDouble(side1Field.getText()); // Convert text to a decimal.
+            double side2 = Double.parseDouble(side2Field.getText()); // Convert text to a decimal.
+            double side3 = Double.parseDouble(side3Field.getText()); // Convert text to a decimal.
 
-            // Checks whether this condition is true before choosing a branch.
-            if (side1 > 0 && side2 > 0 && side3 > 0 &&
-                // Continues the current expression or declaration.
-                side1 + side2 > side3 &&
-                // Continues the current expression or declaration.
-                side1 + side3 > side2 &&
-                // Starts a code block for a class, method, condition, loop, or selection.
-                side2 + side3 > side1) {
+            if (side1 > 0 && side2 > 0 && side3 > 0 && // Check this condition.
+                side1 + side2 > side3 && // Continue this expression.
+                side1 + side3 > side2 && // Continue this expression.
+                side2 + side3 > side1) { // Start this code block.
 
-                // Starts a code block for a class, method, condition, loop, or selection.
-                if (side1 == side2 && side2 == side3) {
-                    // Displays information or a result to the user.
-                    JOptionPane.showMessageDialog(null, "The triangle is Equilateral");
-                // Starts a code block for a class, method, condition, loop, or selection.
-                } else if (side1 == side2 || side2 == side3 || side1 == side3) {
-                    // Displays information or a result to the user.
-                    JOptionPane.showMessageDialog(null, "The triangle is Isosceles");
-                // Starts a code block for a class, method, condition, loop, or selection.
-                } else {
-                    // Displays information or a result to the user.
-                    JOptionPane.showMessageDialog(null, "The triangle is Scalene");
-                // Closes the current code block.
-                }
+                if (side1 == side2 && side2 == side3) { // Start this code block.
+                    JOptionPane.showMessageDialog(null, "The triangle is Equilateral"); // Show information to the user.
+                } else if (side1 == side2 || side2 == side3 || side1 == side3) { // Start this code block.
+                    JOptionPane.showMessageDialog(null, "The triangle is Isosceles"); // Show information to the user.
+                } else { // Start this code block.
+                    JOptionPane.showMessageDialog(null, "The triangle is Scalene"); // Show information to the user.
+                } // Close this code block.
 
-            // Starts a code block for a class, method, condition, loop, or selection.
-            } else {
-                // Displays information or a result to the user.
-                JOptionPane.showMessageDialog(null, "Invalid triangle: The sides don't form a valid triangle");
-            // Closes the current code block.
-            }
-        // Closes the current code block.
-        }
-    // Closes the current code block.
-    }
-// Closes the current code block.
-}
+            } else { // Start this code block.
+                JOptionPane.showMessageDialog(null, "Invalid triangle: The sides don't form a valid triangle"); // Show information to the user.
+            } // Close this code block.
+        } // Close this code block.
+    } // Close this code block.
+} // Close this code block.
