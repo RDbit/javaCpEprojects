@@ -1,56 +1,55 @@
+package CPEProblem4; // Places this class in the CPEProblem4 package.
 
-package CPEProblem4; // Set this class package.
+import javax.swing.*; // Imports Swing controls and dialogs used to get and display input.
+import java.awt.GridLayout; // Imports the grid layout used to arrange the side fields.
 
-import javax.swing.*; // Import a library feature.
-import java.awt.GridLayout; // Import a library feature.
+public class triangle { // Defines the program that classifies a triangle by its side lengths.
+    public static void main(String[] args) { // Java starts running the program in this method.
 
-public class triangle { // Declare the program class.
-    public static void main(String[] args) { // Program starts here.
+        JTextField side1Field = new JTextField(); // Creates a box for entering the first side length.
+        JTextField side2Field = new JTextField(); // Creates a box for entering the second side length.
+        JTextField side3Field = new JTextField(); // Creates a box for entering the third side length.
 
-        JTextField side1Field = new JTextField(); // Create a text input field.
-        JTextField side2Field = new JTextField(); // Create a text input field.
-        JTextField side3Field = new JTextField(); // Create a text input field.
+        JPanel panel = new JPanel(new GridLayout(3, 2, 5, 5)); // Arranges the three labels and input boxes in a grid.
 
-        JPanel panel = new JPanel(new GridLayout(3, 2, 5, 5)); // Create a panel for the inputs.
+        panel.add(new JLabel("Enter the first side:")); // Labels the first side input box.
+        panel.add(side1Field); // Adds the first side input box to the panel.
 
-        panel.add(new JLabel("Enter the first side:")); // Add a control to the panel.
-        panel.add(side1Field); // Add a control to the panel.
+        panel.add(new JLabel("Enter the second side:")); // Labels the second side input box.
+        panel.add(side2Field); // Adds the second side input box to the panel.
 
-        panel.add(new JLabel("Enter the second side:")); // Add a control to the panel.
-        panel.add(side2Field); // Add a control to the panel.
+        panel.add(new JLabel("Enter the third side:")); // Labels the third side input box.
+        panel.add(side3Field); // Adds the third side input box to the panel.
 
-        panel.add(new JLabel("Enter the third side:")); // Add a control to the panel.
-        panel.add(side3Field); // Add a control to the panel.
+        int result = JOptionPane.showConfirmDialog( // Shows the side-entry panel with OK and Cancel buttons.
+            null, // Centers the dialog on the screen.
+            panel, // Displays the panel containing all three side inputs.
+            "Triangle Side Input", // Sets the dialog window title.
+            JOptionPane.OK_CANCEL_OPTION // Lets the user confirm or cancel the input.
+        ); // Stores which button the user selected.
 
-        int result = JOptionPane.showConfirmDialog( // Show the input dialog.
-            null, // Continue the method arguments.
-            panel, // Continue the method arguments.
-            "Triangle Side Input", // Continue the method arguments.
-            JOptionPane.OK_CANCEL_OPTION // Use a Swing dialog option.
-        ); // Perform this program step.
+        if (result == JOptionPane.OK_OPTION) { // Checks and classifies the sides only if the user clicked OK.
 
-        if (result == JOptionPane.OK_OPTION) { // Start this code block.
+            double side1 = Double.parseDouble(side1Field.getText()); // Converts the first side entry to a decimal number.
+            double side2 = Double.parseDouble(side2Field.getText()); // Converts the second side entry to a decimal number.
+            double side3 = Double.parseDouble(side3Field.getText()); // Converts the third side entry to a decimal number.
 
-            double side1 = Double.parseDouble(side1Field.getText()); // Convert text to a decimal.
-            double side2 = Double.parseDouble(side2Field.getText()); // Convert text to a decimal.
-            double side3 = Double.parseDouble(side3Field.getText()); // Convert text to a decimal.
+            if (side1 > 0 && side2 > 0 && side3 > 0 && // Requires every side length to be positive.
+                side1 + side2 > side3 && // Checks that the first and second sides can reach past the third.
+                side1 + side3 > side2 && // Checks that the first and third sides can reach past the second.
+                side2 + side3 > side1) { // Checks that the second and third sides can reach past the first.
 
-            if (side1 > 0 && side2 > 0 && side3 > 0 && // Check this condition.
-                side1 + side2 > side3 && // Continue this expression.
-                side1 + side3 > side2 && // Continue this expression.
-                side2 + side3 > side1) { // Start this code block.
+                if (side1 == side2 && side2 == side3) { // Checks whether all three side lengths are equal.
+                    JOptionPane.showMessageDialog(null, "The triangle is Equilateral"); // Reports a triangle with three equal sides.
+                } else if (side1 == side2 || side2 == side3 || side1 == side3) { // Checks whether exactly two or more sides match.
+                    JOptionPane.showMessageDialog(null, "The triangle is Isosceles"); // Reports a triangle with at least two equal sides.
+                } else { // Runs when all three valid side lengths are different.
+                    JOptionPane.showMessageDialog(null, "The triangle is Scalene"); // Reports a triangle with no equal sides.
+                } // Ends the triangle-type selection.
 
-                if (side1 == side2 && side2 == side3) { // Start this code block.
-                    JOptionPane.showMessageDialog(null, "The triangle is Equilateral"); // Show information to the user.
-                } else if (side1 == side2 || side2 == side3 || side1 == side3) { // Start this code block.
-                    JOptionPane.showMessageDialog(null, "The triangle is Isosceles"); // Show information to the user.
-                } else { // Start this code block.
-                    JOptionPane.showMessageDialog(null, "The triangle is Scalene"); // Show information to the user.
-                } // Close this code block.
-
-            } else { // Start this code block.
-                JOptionPane.showMessageDialog(null, "Invalid triangle: The sides don't form a valid triangle"); // Show information to the user.
-            } // Close this code block.
-        } // Close this code block.
-    } // Close this code block.
-} // Close this code block.
+            } else { // Runs when a side is nonpositive or the lengths violate a triangle rule.
+                JOptionPane.showMessageDialog(null, "Invalid triangle: The sides don't form a valid triangle"); // Explains that the entered lengths cannot form a triangle.
+            } // Ends the valid-triangle check.
+        } // Ends processing if the user cancels the dialog.
+    } // Ends the main method.
+} // Ends the triangle class.
